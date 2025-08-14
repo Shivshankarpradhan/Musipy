@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Music Player</title>
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.3/css/all.css" integrity="sha384-SZXxX4whJ79/gErwcOYf+zWLeJdY/qpuqC4cAa9rOGUstPomtqpuNWT9wdPEn2fk" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Music Player</title>
+</head>
+
+<body>
+    <div class="music-container">
+
+        <div class="music-body">
+            <div class="layer">
+                <div class="volume-slider">
+                <span class="bar"></span>
+                <input type='range' min='0.01' max='1' value='1' step='0.01' class="volumerange"/>
+                </div>
+            </div>
+            <div class="top-icons">
+                <button class="volume btn" id="volume">
+                    <i id="volumeicon" class="fas fa-volume-up"></i>
+                </button>
+                <button class="list btn" id="list">
+                    <i class="fas fa-list"></i>
+                </button>
+                <div class="songs-list" id="songs-list">
+        <button class="list-close" id="close-list">&times;</button>
+        <ul>
+            <li data-src="songs/Ed Sheeran - Shape of you [6oewgx0Lj-U].mp3">Song 1</li>
+            <li data-src="songs/Lady Gaga, Bruno Mars - Die With A Smile (Official Music Video) [kPa7bsKwL-c].mp3">Song 2</li>
+            <li data-src="songs/Let Me Down Slowly... ♫ Slow version of popular songs 2025 ~ Songs to listen to when your sad #4 [UaZFDa45u3Q].mp3">Song 3</li>
+            <li data-src="songs/Mareez - E - Ishq _ ZiD _ Mannara Chopra _ Karanvir _ Arijit _ Sharib – Toshi [Ph9WRhlPacY].mp3">Song 5</li>
+            <li data-src="songs/OM NAMO BHAGAVATE VASUDEVAYA.__ MAHAVATAR NARSIMHA__ MOVIE SONG__SAM.CS [pQZzw-G6JwU].mp3">Song 6</li>
+            <li data-src="songs/Pathu Thala - Nee Singam Dhan Video _ Silambarasan TR _ A. R Rahman _ Gautham Karthik [kw6SFbbinnY].mp3">Song 7</li>
+            <li data-src="songs/_Teri Meri Prem Kahani Bodyguard_ Video Song - Salman Khan _ Romantic Melody _ Bollywood Music [xkT5KySmGHw].mp3">Song 8</li>
+            <li data-src="songs/Sia - Unstoppable (Official Video - Live from the Nostalgic For The Present Tour) [YaEG2aWJnZ8].mp3">Song 9</li>
+        </ul>
+    </div>
+            </div>
+            <div class="music-img">
+                <img src="—Pngtree—musical note illustration_9101018.png" alt="song-images" id="img">
+            </div>
+            <div class="music-info">
+                <h2 id="title">Shape of you</h2>
+            </div>
+            <audio src="songs/Ed Sheeran - Shape of you [6oewgx0Lj-U].mp3" id="audio"></audio>
+            <div class="music-progress">
+                <div class="progress-bar">
+                    <span class="progress-line"></span>
+                    <input type='range' min='0' max='100' value='0' class="progress" id="progress"/>
+                </div>
+                <div class="duration">
+                    <span class="current-time">00:00</span>
+                    <span class="duration-time">00:00</span>
+                </div>
+            </div>
+            <div class="music-controls">
+                <button class="repeat btn" id="repeat">
+                    <i class="fas fa-redo-alt"></i>
+                </button>
+                <div class="main-controls">
+                    <button class="prevbtn" id="prevbtn">
+                        <i class="fas fa-backward"></i>
+                    </button>
+                    <button class="playpause" id="playpause">
+                        <i id="playpause-btn"class="fas fa-play"></i>
+                    </button>
+                    <button class="nextbtn" id="nextbtn">
+                        <i class="fas fa-forward"></i>
+                    </button>
+                </div>
+                <button class="like btn" id="like">
+                    <i id="likeicon" class="far fa-heart"></i>
+                </button>
+            </div>
+            <div class="songs-list" id="songs-list">
+                <button class="list-close btn" id="listclose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+      // Open song list
+listBtn.addEventListener("click", () => {
+    songsList.classList.add("showlist");
+});
+
+// Close song list
+closeList.addEventListener("click", () => {
+    songsList.classList.remove("showlist");
+});
+
+// Play selected song
+const songItems = songsList.querySelectorAll("li");
+songItems.forEach(item => {
+    item.addEventListener("click", () => {
+        const src = item.getAttribute("data-src");
+        music.src = src;
+        music.play();
+        songsList.classList.remove("showlist");
+    });
+});
+
+
+    </script>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
